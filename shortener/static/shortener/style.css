@@ -1,0 +1,41 @@
+body {
+    background: linear-gradient(135deg, #f5f7fa, #203f72);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shortener-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.shortener-card:hover {
+    transform: scale(1.02);
+}
+
+.btn-primary {
+    background: #5a4fcf;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #4b3ec9;
+}
+
+.form-control {
+    border-radius: 12px;
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+.brand-heading {
+    font-weight: bold;
+    color: #4b3ec9;
+    font-size: 2rem;
+}

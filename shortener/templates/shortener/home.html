@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>URL Shortener</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Link External CSS -->
+    <link rel="stylesheet" href="{% static 'shortener/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shortener-card p-4">
+                    <div class="card-body">
+                        <h2 class="text-center mb-4 brand-heading">🔗 URL Shortener</h2>
+
+                        <form method="POST" novalidate>
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                {{ form.original_url.label_tag }}
+                                {{ form.original_url }}
+                                {% for error in form.original_url.errors %}
+                                    <div class="text-danger">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Shorten URL</button>
+                            </div>
+                        </form>
+
+                        {% if short_url %}
+                            <div class="alert alert-success text-center mt-4">
+                                <strong>Your Short Link:</strong><br>
+                                <div class="input-group">
+                                <input type="text" id="shortURL" class="form-control" value="{{ short_url }}" readonly>
+                                <button class="btn btn-outline-secondary" onclick="copyShortURL()">Copy</button>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyShortURL() {
+        const copyText = document.getElementById("shortURL");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); 
+        document.execCommand("copy");
+        alert("Copied: " + copyText.value);
+    }
+    </script>
+
+</body>
+</html>
